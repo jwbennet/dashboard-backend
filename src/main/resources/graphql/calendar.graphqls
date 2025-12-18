@@ -1,0 +1,56 @@
+"""
+An item in a user's schedule. Provides details about the event or appointment.
+"""
+type ScheduleItem {
+    subject: String!
+    start: String!
+    end: String!
+    status: ScheduledItemStatus!
+    statusLabel: String!
+    location: String
+    isMeeting: Boolean!
+    isRecurring: Boolean!
+    isPrivate: Boolean!
+    isException: Boolean!
+    isReminderSet: Boolean!
+}
+
+"""
+Filters to apply when fetching a user's schedule.
+"""
+input CalendarFilter {
+    """
+    The status of schedule items to include.
+    """
+    statuses: [ScheduledItemStatus]
+}
+
+"""
+The status of a scheduled item.
+"""
+enum ScheduledItemStatus {
+    """
+    The user has an item on their calendar but they are available.
+    """
+    FREE
+    """
+    The user is busy and should not be disturbed.
+    """
+    BUSY
+    """
+    The user is out of the office.
+    """
+    OUT_OF_OFFICE
+    """
+    The user is working at a place other than their standard location.
+    """
+    WORKING_ELSEWHERE
+    """
+    The user is tentatively scheduled for this time.
+    """
+    TENTATIVE
+    """
+    The status of whether the user will attend the meeting is unknown.
+    """
+    UNKNOWN
+}

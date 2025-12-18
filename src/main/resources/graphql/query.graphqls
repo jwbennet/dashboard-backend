@@ -1,0 +1,11 @@
+type Query {
+    """
+    Fetch today's schedule items, optionally filtered by status.
+    """
+    todaysSchedule(filter: CalendarFilter): [ScheduleItem]
+
+    """
+    Fetch all todo items that are due today.
+    """
+    todosDueToday: [Todo]
+}

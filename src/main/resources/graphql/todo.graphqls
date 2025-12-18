@@ -1,0 +1,113 @@
+"""
+A task item in a to-do list.
+"""
+type Todo {
+    """
+    The unique identifier of the task.
+    """
+    id: ID!
+    """
+    The primary title or short description of the task.
+    """
+    title: String!
+    """
+    The priority level of the task.
+    """
+    priority: TodoPriority!
+    """
+    A human-readable label for the priority level.
+    """
+    priorityLabel: String!
+    """
+    The current status of the task.
+    """
+    status: TodoStatus!
+    """
+    A human-readable label for the status.
+    """
+    statusLabel: String!
+    """
+    A more detailed description of the task.
+    """
+    body: String
+    """
+    The categories or tags associated with the task.
+    """
+    categories: [String!]!
+    """
+    When the task was created
+    """
+    created: String!
+    """
+    When the task was last modified
+    """
+    lastModified: String!
+    """
+    When the task was completed
+    """
+    completed: String
+    """
+    When the task is due, if applicable
+    """
+    due: String
+    """
+    When the task is scheduled to start, if applicable
+    """
+    start: String
+    """
+    When a reminder is set for the task, if applicable
+    """
+    reminder: String
+    """
+    Indicates if a reminder is set for the task.
+    """
+    isReminderOn: Boolean!
+    """
+    Indicates if the task  has any attachments.
+    """
+    hasAttachments: Boolean!
+}
+
+"""
+The priority level of a task.
+"""
+enum TodoPriority {
+    """
+    The task does not impact other work and may be addressed at any time.
+    """
+    LOW
+    """
+    The task should be addressed in a timely manner but is not urgent.
+    """
+    NORMAL
+    """
+    The task is urgent and should be addressed as soon as possible.
+    """
+    HIGH
+}
+
+"""
+The status of a task.
+"""
+enum TodoStatus {
+    """
+    The task has not been started.
+    """
+    NOT_STARTED
+    """
+    The task is currently being worked on.
+    """
+    IN_PROGRESS
+    """
+    The task has been finished.
+    """
+    COMPLETED
+    """
+    The task is blocked waiting on input from other people.
+    """
+    WAITING_ON_OTHERS
+    """
+    The task has been postponed to a later date.
+    """
+    DEFERRED
+}
